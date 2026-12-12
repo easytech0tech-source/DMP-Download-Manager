@@ -1,4 +1,6 @@
+using System;
 using System.Collections.ObjectModel;
+using System.Threading;
 using System.Windows;
 using DMP.Core;
 
@@ -30,7 +32,7 @@ namespace DMP.UI
                 if (index >= 0) _downloads[index] = updated;
             });
 
-            await _engine.DownloadAsync(item, progress, System.Threading.CancellationToken.None);
+            await _engine.DownloadAsync(item, progress, CancellationToken.None);
         }
     }
 }
