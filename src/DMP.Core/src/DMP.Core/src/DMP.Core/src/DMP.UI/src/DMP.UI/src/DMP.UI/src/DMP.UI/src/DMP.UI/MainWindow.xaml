@@ -1,0 +1,44 @@
+<Window x:Class="DMP.UI.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="DMP - Download Manager Premium"
+        Height="600" Width="1000"
+        Background="#1E1E2E">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
+            <TextBox x:Name="UrlBox" Width="600" Height="30"
+                     Background="#2A2A3C" Foreground="White" BorderBrush="#444"
+                     Padding="5" VerticalContentAlignment="Center"/>
+            <Button Content="Add URL" Click="AddUrl_Click"
+                    Background="#4CAF50" Foreground="White" Height="30" Width="100"/>
+            <Button Content="Stop" Click="Stop_Click"
+                    Background="#F44336" Foreground="White" Height="30" Width="80"/>
+        </StackPanel>
+
+        <TextBlock Grid.Row="1" x:Name="StatusText" Foreground="#AAA" Margin="0,0,0,10"/>
+
+        <DataGrid Grid.Row="2" x:Name="DownloadsGrid" AutoGenerateColumns="False"
+                  Background="#2A2A3C" Foreground="White"
+                  RowBackground="#2A2A3C" AlternatingRowBackground="#252535"
+                  GridLinesVisibility="None" HeadersVisibility="Column"
+                  IsReadOnly="True" CanUserAddRows="False">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="File Name" Binding="{Binding FileName}" Width="250"/>
+                <DataGridTextColumn Header="Size" Binding="{Binding TotalBytes}" Width="100"/>
+                <DataGridTextColumn Header="Downloaded" Binding="{Binding DownloadedBytes}" Width="100"/>
+                <DataGridTextColumn Header="Progress" Binding="{Binding Progress, StringFormat={}{0:F2}%}" Width="100"/>
+                <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="*"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <ProgressBar Grid.Row="3" x:Name="OverallProgress" Height="20" Margin="0,10,0,0"
+                     Background="#2A2A3C" Foreground="#4CAF50"/>
+    </Grid>
+</Window>
