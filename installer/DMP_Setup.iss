@@ -14,6 +14,7 @@ Source: "..\src\DMP.UI\bin\Release\net48\*"; DestDir: "{app}"; Flags: ignorevers
 
 [Icons]
 Name: "{group}\DMP"; Filename: "{app}\DMP.exe"
+Name: "{autodesktop}\DMP"; Filename: "{app}\DMP.exe"
 
 [Run]
 Filename: "{app}\DMP.exe"; Flags: nowait postinstall skipifsilent
